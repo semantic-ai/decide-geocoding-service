@@ -36,13 +36,13 @@ services:
       AI_GRAPH: http://mu.semte.ch/graphs/public/pdf
       ALLOW_MU_AUTH_SUDO: true
       CONFIG_PATH: /config/config.json
-      COMPOSE_FILE: /tmp/docker-compose.yaml
-      COMPOSE_SERVICE: ner-service
+      # config parts tracked for the agent: env vars in one ENVIRONMENT part, plus the config file(s)
+      CONFIG_PATHS: /config/config.json
+      CONFIG_ENV_VARS: MODE,TARGET_GRAPH,JOB_GRAPH,DATA_CONTAINER_GRAPH,HARVEST_COLLECTIONS_GRAPH,REMOTE_OBJECT_GRAPH,FILES_GRAPH,OPARL_TEMP_GRAPH,OSLO_TEMP_GRAPH,PUBLICATION_GRAPH,EXPRESSIONS_GRAPH,WORKS_GRAPH,MANIFESTATIONS_GRAPH,AI_GRAPH
     restart: no
     volumes:
       - ./:/app
       - ./config.json:/config/config.json:ro
-      - ./docker-compose.yaml:/tmp/docker-compose.yaml
 
 networks:
   app-decide_default:
